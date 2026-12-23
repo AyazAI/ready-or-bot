@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ready or Bot</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Draw your home, then play hide and seek in it against an AI that has never been there.">
+<meta property="og:title" content="Ready or Bot">
+<meta property="og:description" content="Draw your home, then play hide and seek in it against an AI that has never been there.">
+<meta property="og:image" content="https://ayazai.github.io/ready-or-bot/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Ready or Bot</h1>
+  <p id="lead">Draw your home. Then play hide and seek in it against an AI that has never been there.</p>
+</header>
+<main>
+  <div id="stage">
+    <canvas id="view" tabindex="0" aria-label="The home, seen from above"></canvas>
+    <input id="rename" maxlength="16" aria-label="Room name" hidden>
+    <div id="hud" hidden><p id="role"></p><div id="clock"><i></i><b></b></div></div>
+    <div id="card" hidden role="status"></div>
+  </div>
+  <section id="edit" aria-label="Change the home">
+    <div class="row" id="homes"></div>
+    <div class="row" id="tools"></div>
+    <p id="hint"></p>
+    <div class="row last"><button id="undo">Undo</button><button id="furnish">Furnish it for me</button><button id="play">Lights out</button></div>
+  </section>
+  <section id="during" hidden>
+    <p id="how"></p>
+    <div class="row last"><button id="mind" aria-pressed="true">Show what it’s thinking</button><button id="sound" aria-pressed="true">Sound</button><button id="skip">I’m hidden</button><button id="quit">Lights on</button></div>
+  </section>
+</main>
+<footer><p>Your floor plan stays in this browser. Nothing is sent anywhere.</p><p><a href="https://github.com/AyazAI/ready-or-bot">Code and how it works</a></p></footer>
+<script src="src/house.js"></script>
+<script src="src/builder.js"></script>
+<script src="src/game.js"></script>
+<script src="src/brains.js"></script>
+<script src="src/homes.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/sound.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

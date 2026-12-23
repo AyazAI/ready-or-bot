@@ -1,0 +1,3 @@
+// node tools/table.js a.json b.json ... : adds up what tools/measure.js printed
+const fs = require('fs'), T = {}; for (const f of process.argv.slice(2)) for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(f)))) { const o = T[k] = T[k] || { n: 0, found: 0, secs: 0, share: 0 }; for (const q in o) o[q] += v[q]; }
+for (const k of Object.keys(T).sort()) { const o = T[k]; console.log(k.padEnd(28), 'rounds', String(o.n).padStart(4), ' found', (100 * o.found / o.n).toFixed(0).padStart(3) + '%', ' seconds', (o.secs / o.n).toFixed(1).padStart(5), ' of time', (100 * o.share / o.n).toFixed(0) + '%'); }
